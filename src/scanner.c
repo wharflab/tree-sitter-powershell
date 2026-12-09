@@ -172,7 +172,8 @@ static bool has_param_block_lookahead(TSLexer *lexer)
         skip(lexer);
     }
 
-    while (is_inline_trivia(lexer->lookahead)) {
+    // `param` and its `(` may be on different lines (`Param` on its own line, `(` on the next).
+    while (is_inline_trivia(lexer->lookahead) || is_newline(lexer->lookahead)) {
         skip(lexer);
     }
 
