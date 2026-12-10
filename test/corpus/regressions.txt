@@ -820,3 +820,86 @@ $x = ;
     (assignment_operator))
   (statement_list
     (empty_statement)))
+
+===
+Param block with the parenthesis on the next line after an attribute list
+===
+
+function Get-Thing {
+    [CmdletBinding()]
+    Param
+    (
+        [Parameter(Mandatory = $true)]
+        [string]$Name,
+
+        [Parameter(Mandatory = $false)]
+        [int]$Count = 1
+    )
+    process { $Name }
+}
+
+---
+
+(program
+  (statement_list
+    (function_statement
+      (function_name)
+      (script_block
+        (param_block
+          (attribute_list
+            (attribute
+              (attribute_name
+                (type_spec
+                  (type_name
+                    (type_identifier))))))
+          (parameter_list
+            (script_parameter
+              (attribute_list
+                (attribute
+                  (attribute_name
+                    (type_spec
+                      (type_name
+                        (type_identifier))))
+                  (attribute_arguments
+                    (attribute_argument
+                      (simple_name)
+                      (unary_expression
+                        (variable)))))
+                (attribute
+                  (type_literal
+                    (type_spec
+                      (type_name
+                        (type_identifier))))))
+              (variable))
+            (script_parameter
+              (attribute_list
+                (attribute
+                  (attribute_name
+                    (type_spec
+                      (type_name
+                        (type_identifier))))
+                  (attribute_arguments
+                    (attribute_argument
+                      (simple_name)
+                      (unary_expression
+                        (variable)))))
+                (attribute
+                  (type_literal
+                    (type_spec
+                      (type_name
+                        (type_identifier))))))
+              (variable)
+              (script_parameter_default
+                (unary_expression
+                  (integer_literal
+                    (decimal_integer_literal)))))))
+        (script_block_body
+          (named_block_list
+            (named_block
+              (block_name)
+              (statement_block
+                (statement_list
+                  (pipeline
+                    (pipeline_chain
+                      (unary_expression
+                        (variable)))))))))))))
